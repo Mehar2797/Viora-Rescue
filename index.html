@@ -45,12 +45,110 @@ body{background:#f2f5f8}.bar{gap:20px}.bar nav button{padding:0 12px}.bar .name{
 .geo .mapname{max-width:210px;text-overflow:ellipsis;overflow:hidden}
 .india #map{background:#c8e0ed}
 @media(max-width:900px){#switchMap{height:40px;padding:3px}#switchMap button{height:32px;padding:0 9px;font-size:12px}.geo.list-open #credit{left:0}.list-open #switchMap{visibility:hidden}#credit{font-size:10px}.geo #detail{max-height:48%}}
+</style>
+<style id="viora-theme">
+:root{--teal:#56d7b3;--sky:#89d7ff;--brand-grad:linear-gradient(90deg,#ffd54b 0%,#56d7b3 52%,#89d7ff 100%);--surface:rgba(255,255,255,.94);--card:#ffffff;--card-alt:#f4f7fa;--line:#dce3eb;--line-soft:#e8edf2;--input-bg:#f8fafc;--hover:#edf2f7;--body-bg:#eef3f7;--map-bg:#ebeeea;--text-strong:#10243b;--text-body:#314558;--accent-ring:0 0 0 2px rgba(86,215,179,.32),0 0 14px rgba(137,215,255,.28)}
+[data-theme="dark"]{--ink:#e6eef6;--muted:#97adc1;--sub:#7f97ad;--edge:#233a52;--fog:#13263b;--paper:#0f2134;--surface:rgba(13,29,46,.92);--card:#11253a;--card-alt:#172f49;--line:#233b55;--line-soft:#1d334a;--input-bg:#0d1e30;--hover:#1a334e;--body-bg:#0a1726;--map-bg:#0c1d30;--text-strong:#f2f7fc;--text-body:#bfd0df;--floating:0 12px 32px rgba(0,8,18,.52),0 2px 6px rgba(0,8,18,.38)}
+body{background:var(--body-bg);color:var(--ink)}
+.bar{background:linear-gradient(180deg,#0c1d31 0%,#10243b 100%);border-bottom:none;box-shadow:0 4px 20px rgba(6,18,32,.26)}
+.bar:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2.5px;background:var(--brand-grad);opacity:.92;pointer-events:none}
+.brand .logo{box-shadow:0 0 0 1.5px rgba(86,215,179,.35),0 2px 10px rgba(0,0,0,.3);transition:box-shadow .24s var(--ease),transform .24s var(--ease)}
+.brand:hover .logo{box-shadow:var(--accent-ring);transform:scale(1.04)}
+.liveclock{font-family:"Cascadia Mono","Consolas",ui-monospace,monospace;font-size:13px;color:#cfe2f0;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);padding:4px 9px;border-radius:7px;letter-spacing:.3px;white-space:nowrap}
+.themeBtn{width:34px;height:34px;border-radius:8px;color:#dce8f2;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);flex:none}
+.themeBtn:hover{background:rgba(255,255,255,.17)!important;color:#ffd54b;border-color:rgba(255,213,75,.5)}
+.themeBtn svg{width:17px;height:17px}
+.bar .switch,.cithead .switch{background:linear-gradient(135deg,#ffd54b 0%,#ffcb2e 100%);color:#0f233a;border-radius:9px;box-shadow:0 2px 10px rgba(255,213,75,.28)}
+.bar .switch:hover,.cithead .switch:hover{background:linear-gradient(135deg,#ffe071 0%,#ffd54b 100%)}
+.metrics{background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(10,28,46,.05);gap:10px}
+.metrics button:not(.btn){border-radius:10px;border:1px solid transparent;padding:6px 12px;transition:background-color .18s var(--ease),border-color .18s var(--ease),transform .18s var(--ease)}
+.metrics button:not(.btn):hover{background:var(--hover);border-color:var(--line);transform:translateY(-1px)}
+.metrics span{color:var(--muted)}
+.metrics b{color:var(--text-strong)}
+.metrics .critical b{color:#e0485e}
+.metrics .high b{color:#c93d35}
+[data-theme="dark"] .metrics .high b{color:#ff7e74}
+[data-theme="dark"] .metrics .critical b{color:#ff6b81}
+.panel{background:var(--surface);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line)}
+#map{background:var(--map-bg)}
+.search label{background:var(--input-bg);border-color:var(--line);color:var(--muted)}
+.search input::placeholder{color:var(--sub)}
+.search button{border-color:var(--line)}
+.search button:hover:not(:disabled){background:var(--hover)}
+button:hover:not(:disabled){background:var(--hover)}
+.tabs button:hover{color:var(--text-strong)}
+.tabs button.active{border-color:#10243b;color:var(--text-strong)}
+[data-theme="dark"] .tabs button.active{border-color:var(--gold)}
+.case{border-bottom:1px solid var(--line-soft);border-left:3px solid transparent;padding:13px 12px 13px 11px;border-radius:0 8px 8px 0;transition:background-color .16s var(--ease),border-color .16s var(--ease)}
+.case:hover{background:var(--card-alt)}
+.case.pr-critical{border-left-color:#c92440}
+.case.pr-high{border-left-color:#d64037}
+.case.pr-medium{border-left-color:#e5931f}
+.case.pr-low{border-left-color:#3777a5}
+.case.active{background:var(--card-alt);border-radius:0 10px 10px 0}
+.case.active:before{display:none}
+.case.pr-critical.active{box-shadow:inset 3px 0 0 #c92440}
+.case.pr-high.active{box-shadow:inset 3px 0 0 #d64037}
+.case.pr-medium.active{box-shadow:inset 3px 0 0 #e5931f}
+.case.pr-low.active{box-shadow:inset 3px 0 0 #3777a5}
+.age-pill{font-size:12px;font-weight:600;padding:2px 7px;border-radius:999px;background:var(--card-alt);color:var(--muted);border:1px solid var(--line);white-space:nowrap}
+.age-pill.warn{background:#fff4db;color:#8c5200;border-color:#f0d28d}
+.age-pill.urgent{background:#fde9e8;color:#a92520;border-color:#f1b8b4}
+[data-theme="dark"] .age-pill.warn{background:#3d2f0e;color:#ffd875;border-color:#6d5118}
+[data-theme="dark"] .age-pill.urgent{background:#471b20;color:#ff949c;border-color:#7c2d36}
+[data-theme="dark"] .high{--pc:#ff6f66;color:#ff8f87}
+[data-theme="dark"] .medium{--pc:#f4ab3f;color:#ffc46b}
+[data-theme="dark"] .low{--pc:#6ab4e8;color:#89cbf7}
+[data-theme="dark"] .critical{--pc:#ff5c77;color:#ff8095}
+.state.sent{color:#0b7a68}
+[data-theme="dark"] .state.sent{color:#56d7b3}
+#switchMap{background:var(--surface);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line)}
+#switchMap button{color:var(--muted)}
+#switchMap button:hover{background:var(--hover);color:var(--text-strong)}
+#switchMap button[aria-pressed=true]{background:linear-gradient(135deg,#ffd54b 0%,#f7c636 100%);color:#10243b}
+.mapctrl>button,.zoom{background:var(--surface);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);color:var(--text-strong)}
+.zoom button+button{border-top-color:var(--line)}
+.mapnote{background:var(--surface);color:var(--text-strong);border:1px solid var(--line)}
+.desc{color:var(--text-body)}
+.btn{background:var(--card);border-color:var(--line);color:var(--ink)}
+.btn.primary{background:linear-gradient(135deg,#ffd54b 0%,#f8c736 100%);border-color:#f2be27;color:#10243b;box-shadow:0 2px 8px rgba(245,199,49,.28)}
+.btn.primary:hover:not(:disabled){background:linear-gradient(135deg,#ffe075 0%,#ffd54b 100%);border-color:#ffd54b}
+.assigned,.resolved{color:#0f7b68}
+[data-theme="dark"] .assigned,[data-theme="dark"] .resolved{color:#56d7b3}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+dialog header{border-bottom-color:var(--line)}
+.content p{color:var(--text-body)}
+.note{background:var(--fog);color:var(--text-body);border:1px solid var(--line)}
+.option{border-color:var(--line)}
+.option:has(:checked){border-color:var(--teal);background:var(--card-alt)}
+.field select{background-color:var(--input-bg);border-color:var(--line);color:var(--ink)}
+[data-theme="dark"] .field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23e6eef6' stroke-width='1.5' d='m3 6 5 5 5-5'/%3E%3C/svg%3E")}
+.paper{background:var(--card);border-color:var(--line)}
+.formgrid input:not([type=checkbox]),.formgrid select,.formgrid textarea{background:var(--input-bg);border-color:var(--line);color:var(--ink)}
+.mini{color:var(--muted)}
+.gpsline button{color:#1b6ec2}
+[data-theme="dark"] .gpsline button{color:var(--sky)}
+.alertstrip{background:#fff7dc;color:#79520e;border-color:#f0dfad}
+[data-theme="dark"] .alertstrip{background:#34280c;color:#ffe291;border-color:#695017}
+/* Beacon pulse rings on urgent map pins & SOS */
+@keyframes radarPulse{0%{box-shadow:0 2px 6px rgba(16,36,59,.3),0 0 0 0 var(--pulse-c)}70%{box-shadow:0 2px 6px rgba(16,36,59,.3),0 0 0 14px transparent}100%{box-shadow:0 2px 6px rgba(16,36,59,.3),0 0 0 0 transparent}}
+.place.critical:not(.selected){--pulse-c:rgba(217,38,68,.55);animation:radarPulse 1.7s ease-out infinite}
+.place.high:not(.selected){--pulse-c:rgba(214,64,55,.42);animation:radarPulse 2.4s ease-out infinite}
+.place.selected,.place.selected:hover{background:var(--gold)!important;color:#10243b!important;border-color:#10243b!important;box-shadow:0 0 0 5px #ffffffd8,0 0 0 13px rgba(255,213,75,.42),0 8px 20px rgba(16,36,59,.28)}
+.place.selected svg{color:#10243b;stroke:#10243b}
+html.theme-switching,html.theme-switching *,html.theme-switching *:before,html.theme-switching *:after{transition:none!important}
+@keyframes sosGlow{0%,100%{box-shadow:0 0 0 11px rgba(255,213,75,.22),0 0 0 24px rgba(86,215,179,.09)}50%{box-shadow:0 0 0 16px rgba(255,213,75,.34),0 0 0 34px rgba(86,215,179,.16)}}
+.beacon{background:linear-gradient(155deg,#0d1f33 0%,#102a42 60%,#0f353f 100%)}
+.hold{animation:sosGlow 2.8s ease-in-out infinite}
+.hold.holding{animation:none}
+@media(max-width:720px){.liveclock{display:none}}
+@media(prefers-reduced-motion:reduce){.place.critical,.place.high,.hold{animation:none!important}}
 </style></head>
 <body>
 <header class="bar" id="rescueBar"><div class="brand"><img class="logo" src="assets/viora-logo-icon.png" alt="" width="40" height="40">Viora</div>
 <div class="name">Rescue dashboard</div>
 <nav aria-label="Dashboard views"><button class="current" data-act="map" aria-label="Incident map" title="Incident map" aria-current="page"><i data-i="map"></i><span>Incident map</span></button><button data-act="teams" aria-label="Teams" title="Teams"><i data-i="people"></i><span>Teams</span></button><button data-act="warning" aria-label="Alerts" title="Priority alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 16h14l-2-3V9a5 5 0 0 0-10 0v4ZM10 19q2 3 4 0"/></svg><span>Alerts</span></button><button data-act="activity" aria-label="Activity" title="Activity"><i data-i="pulse"></i><span>Activity</span></button></nav>
-<div class="env"><span class="online" id="online">Online</span><button class="demo" data-act="demo" aria-label="Demo data and reset" title="Demo information and reset"><i data-i="info"></i>Demo data</button><button class="switch" data-act="citizen">Citizen portal</button></div></header><div class="metrics" id="metrics"></div><section id="citizen" hidden>
+<div class="env"><span class="liveclock" id="liveClock" aria-label="Local time" title="Local time"></span><span class="online" id="online">Online</span><button class="themeBtn" data-act="theme" id="themeBtn" aria-label="Switch to dark night theme" title="Toggle Day / Night Ops theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button><button class="demo" data-act="demo" aria-label="Demo data and reset" title="Demo information and reset"><i data-i="info"></i>Demo data</button><button class="switch" data-act="citizen">Citizen portal</button></div></header><div class="metrics" id="metrics"></div><section id="citizen" hidden>
 <header class="bar cithead"><div class="brand" id="cbrand"></div><div class="row"><select id="lang" aria-label="Language"><option value="0">English</option><option value="1">हिन्दी</option><option value="2">ಕನ್ನಡ</option></select><button class="switch" id="toRescue" data-act="rescue"></button></div></header>
 <main class="citmain">
 <div class="row apart"><h1 id="ctitle"></h1><button class="btn" data-act="mine" id="myBtn"></button></div>
@@ -245,10 +343,11 @@ function switchMap(mode){
  toggleLayers(false)
 }
 function drawIndia(){
- ctx.setTransform(D,0,0,D,0,0);ctx.fillStyle='#c8e0ed';ctx.fillRect(0,0,w,h);
+ const dark=document.documentElement.dataset.theme==='dark';
+ ctx.setTransform(D,0,0,D,0,0);ctx.fillStyle=dark?'#0c1d30':'#c8e0ed';ctx.fillRect(0,0,w,h);
  ctx.save();ctx.translate(ax,ay);ctx.scale(z,z);
  // Subtle lat/lon graticule
- ctx.strokeStyle='rgba(16,36,59,.07)';ctx.lineWidth=1/z;ctx.beginPath();
+ ctx.strokeStyle=dark?'rgba(137,215,255,.08)':'rgba(16,36,59,.07)';ctx.lineWidth=1/z;ctx.beginPath();
  for(let lon=65;lon<=100;lon+=5){const [x]=projectIndia([20,lon]);ctx.moveTo(x,-600);ctx.lineTo(x,1400)}
  for(let lat=5;lat<=40;lat+=5){const [,y]=projectIndia([lat,80]);ctx.moveTo(-600,y);ctx.lineTo(1400,y)}
  ctx.stroke();
@@ -256,31 +355,31 @@ function drawIndia(){
  const activeStates=new Set();
  for(const i of selected()){const p=indiaPlaces[i];if(p&&stage(cases[i])!==3)activeStates.add(p[3])}
  // Soft drop shadow beneath country
- ctx.save();ctx.shadowColor='rgba(16,36,59,.15)';ctx.shadowBlur=16;ctx.shadowOffsetY=5;
- ctx.fillStyle='#eef2ed';
+ ctx.save();ctx.shadowColor=dark?'rgba(0,0,0,.45)':'rgba(16,36,59,.15)';ctx.shadowBlur=16;ctx.shadowOffsetY=5;
+ ctx.fillStyle=dark?'#152b42':'#eef2ed';
  for(const st of indiaDecoded)ctx.fill(st.path);
  ctx.restore();
  // State fills & borders
  for(const st of indiaDecoded){
-  ctx.fillStyle=activeStates.has(st.n)?'#fff3c4':'#f5f7f3';
+  ctx.fillStyle=activeStates.has(st.n)?(dark?'#3d3214':'#fff3c4'):(dark?'#172f47':'#f5f7f3');
   ctx.fill(st.path);
-  ctx.strokeStyle='#8ea3b4';ctx.lineWidth=0.95/z;ctx.stroke(st.path);
+  ctx.strokeStyle=dark?'#2f5070':'#8ea3b4';ctx.lineWidth=0.95/z;ctx.stroke(st.path);
  }
  // Crisp outer accent on active states
- ctx.strokeStyle='#c9931a';ctx.lineWidth=1.4/z;
+ ctx.strokeStyle=dark?'#ffd54b':'#c9931a';ctx.lineWidth=1.45/z;
  for(const st of indiaDecoded)if(activeStates.has(st.n))ctx.stroke(st.path);
  // Sea labels
  ctx.textAlign='center';ctx.textBaseline='middle';
- ctx.fillStyle='#4b7693';ctx.font='600 '+Math.max(8,10.5/Math.sqrt(z))+'px system-ui,sans-serif';
+ ctx.fillStyle=dark?'#5ea0c9':'#4b7693';ctx.font='600 '+Math.max(8,10.5/Math.sqrt(z))+'px system-ui,sans-serif';
  for(const [lat,lon,txt] of [[15.5,69.8,'ARABIAN SEA'],[15.2,87.8,'BAY OF BENGAL'],[7.4,78.0,'INDIAN OCEAN']]){
   const [x,y]=projectIndia([lat,lon]);ctx.fillText(txt,x,y)
  }
  // Graticule labels along edges
- ctx.fillStyle='rgba(36,68,94,.52)';ctx.font='500 '+Math.max(6.5,9/z)+'px system-ui,sans-serif';
+ ctx.fillStyle=dark?'rgba(164,205,232,.55)':'rgba(36,68,94,.52)';ctx.font='500 '+Math.max(6.5,9/z)+'px system-ui,sans-serif';
  for(let lon=70;lon<=95;lon+=10){const [x]=projectIndia([6.0,lon]);const [,y]=projectIndia([5.6,lon]);ctx.fillText(lon+'°E',x,y)}
  for(let lat=10;lat<=35;lat+=10){const [x,y]=projectIndia([lat,67.2]);ctx.fillText(lat+'°N',x,y)}
  // Island group subtle labels
- ctx.fillStyle='#4b7693';ctx.font='600 '+Math.max(6,8.2/Math.pow(z,0.72))+'px system-ui,sans-serif';
+ ctx.fillStyle=dark?'#6baad1':'#4b7693';ctx.font='600 '+Math.max(6,8.2/Math.pow(z,0.72))+'px system-ui,sans-serif';
  for(const [lat,lon,txt] of [[10.6,72.6,'Lakshadweep'],[11.3,92.9,'Andaman & Nicobar']]){
   const [x,y]=projectIndia([lat,lon]);ctx.fillText(txt,x,y+(lat>11?24:18)/z)
  }
@@ -288,15 +387,15 @@ function drawIndia(){
  const pinPts=selected().map(i=>geo(i)).filter(Boolean).map(p=>projectIndia(p));
  const fs=Math.max(5.5,9.2/Math.pow(z,0.72));
  ctx.font='600 '+fs+'px system-ui,sans-serif';
- ctx.lineJoin='round';ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=2.6/z;
+ ctx.lineJoin='round';ctx.strokeStyle=dark?'rgba(12,29,48,.88)':'rgba(255,255,255,.9)';ctx.lineWidth=2.6/z;
  for(const st of indiaDecoded){
-  if(!st.area||st.n==='Andaman and Nicobar Islands'||st.n==='Lakshadweep'||st.n==='Dadra and Nagar Haveli and Daman and Diu')continue;
+  if(!st.area||st.n==='Andaman and Nicobar Islands'||st.n==='Lakshadweep'||st.n==='Dadra and Nagar Haveli and Daman and Diu'||st.n==='Puducherry')continue;
   if(!st.major&&z<fit*1.55)continue;
   const minClear=28/z;
   if(pinPts.some(([px,py])=>Math.hypot(px-st.cx,py-st.cy)<minClear))continue;
   const txt=st.label;
   ctx.strokeText(txt,st.cx,st.cy);
-  ctx.fillStyle=activeStates.has(st.n)?'#5c4100':'#495e70';
+  ctx.fillStyle=activeStates.has(st.n)?(dark?'#ffe074':'#5c4100'):(dark?'#c7dae9':'#495e70');
   ctx.fillText(txt,st.cx,st.cy);
  }
  ctx.restore()
@@ -401,8 +500,8 @@ function filtered(){
 }
 function selected(tabIndex=tab){return filtered().filter(i=>tabIndex===0||(tabIndex===3&&stage(cases[i])!==3)||(tabIndex===1&&!stage(cases[i]))||(tabIndex===2&&!!cases[i].team))}
 function row(i){
- let c=cases[i];
- return '<button class="case '+(current===i?'active':'')+'" data-act="case" data-num="'+i+'" aria-pressed="'+(current===i)+'"><span class="row apart">'+pr(c)+'<time>'+minutes(c)+'</time></span><span class="title">'+c.t+ico('chev')+'</span><span class="row apart meta"><span class="row">'+ico('people')+persons(c)+'</span><span class="state '+(c.team?'sent':'')+'">'+status(c)+'</span></span></button>'
+ let c=cases[i],ageCls=stage(c)===3?'':c.p==='Critical'||(c.p==='High'&&!c.team&&c.age>=9)?' urgent':!c.team&&c.age>=15?' warn':'';
+ return '<button class="case pr-'+c.p.toLowerCase()+(current===i?' active':'')+'" data-act="case" data-num="'+i+'" aria-pressed="'+(current===i)+'"><span class="row apart">'+pr(c)+'<time class="age-pill'+ageCls+'">'+minutes(c)+'</time></span><span class="title">'+c.t+ico('chev')+'</span><span class="row apart meta"><span class="row">'+ico('people')+persons(c)+'</span><span class="state '+(c.team?'sent':'')+'">'+status(c)+'</span></span></button>'
 }
 function drawList(){
  const entries=selected();
@@ -698,6 +797,33 @@ addEventListener('storage',e=>{
  refresh(true);
  if(Q)$('list').querySelector('.active')?.scrollIntoView({block:'nearest'});
 });
+const themeKey='viora.theme.v1';
+function applyTheme(mode){
+ const dark=mode==='dark',root=document.documentElement;
+ root.classList.add('theme-switching');
+ root.dataset.theme=dark?'dark':'light';
+ const b=$('themeBtn');
+ if(b){
+  b.setAttribute('aria-label',dark?'Switch to light day theme':'Switch to dark night theme');
+  b.title=dark?'Switch to Day theme':'Switch to Night Ops theme';
+  b.innerHTML=dark?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>';
+ }
+ if(!$('board').hidden)showMap();
+ requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.remove('theme-switching')))
+}
+function toggleTheme(){
+ const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
+ try{localStorage.setItem(themeKey,next)}catch{}
+ applyTheme(next);
+ notice(next==='dark'?'Night Ops theme on':'Day theme on')
+}
+function tickClock(){
+ const el=$('liveClock');if(!el)return;
+ el.textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'})
+}
+actions.theme=toggleTheme;
+try{applyTheme(localStorage.getItem(themeKey)||'light')}catch{applyTheme('light')}
+tickClock();setInterval(tickClock,1000);
 restoreData();attachEvents();setConnection();portal(location.hash==='#citizen')
 
 </script>
