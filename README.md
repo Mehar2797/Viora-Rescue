@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/viora-logo.png" alt="Viora logo" width="140" />
+</p>
+
 # Viora
 
 **Viora** is a disaster intelligence and rescue prioritization prototype that turns fragmented disaster reports into prioritized information for faster, better-informed rescue response.
